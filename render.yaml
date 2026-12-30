@@ -1,0 +1,86 @@
+# Render blueprint for the June64 lead-gen backend.
+# Secrets are NOT here: every key marked sync:false is set once in the Render dashboard
+# (or pushed from the local .env), so nothing sensitive lives in git.
+
+services:
+  - type: web
+    name: june64-api
+    runtime: python
+    plan: free
+    region: frankfurt            # closest free region to the UK
+    rootDir: backend
+    buildCommand: pip install --upgrade pip && pip install -e .
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: ENV
+        value: prod
+      - key: TIMEZONE
+        value: Europe/London
+      - key: LOG_LEVEL
+        value: INFO
+      - key: RUN_SCHEDULER            # this instance runs the agent schedule
+        value: "1"
+      - key: DRY_RUN                  # flip to 0 only when you are ready to send real email
+        value: "1"
+      - key: LLM_PROVIDERS
+        value: anthropic
+      - key: DAILY_SEND_LIMIT
+        value: "30"
+      - key: STORAGE_DIR              # proposals/contracts live on the mounted disk
+        value: /var/data/storage
+      - key: PUBLIC_BASE_URL          # set to this service's own URL after the first deploy
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: DASHBOARD_TOKEN
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: RESEND_FROM_DOMAIN
+        sync: false
+      - key: RESEND_FROM_NAME
+        sync: false
+      - key: RESEND_FROM_EMAIL
+        sync: false
+      - key: RESEND_REPLY_TO
+        sync: false
+      - key: RESEND_WEBHOOK_SECRET
+        sync: false
+      - key: ALERT_EMAIL_TO
+        sync: false
+      - key: CALCOM_API_KEY
+        sync: false
+      - key: CALCOM_BOOKING_URL
+        sync: false
+      - key: CALCOM_WEBHOOK_SECRET
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: APOLLO_API_KEY
+        sync: false
+      - key: HUNTER_API_KEY
+        sync: false
+      - key: PROSPEO_API_KEY
+        sync: false
+      - key: APIFY_TOKEN
+        sync: false
+      - key: GOOGLE_PLACES_API_KEY
+        sync: false
+      - key: SERPER_API_KEY
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: COMPANIES_HOUSE_API_KEY
+        sync: false
+    disk:
+      name: june64-storage
+      mountPath: /var/data
+      sizeGB: 1
