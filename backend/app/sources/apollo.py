@@ -141,8 +141,14 @@ class ApolloSource:
         finally:
             if self._client is None:
                 await client.aclose()
-        leads = list(leads_by_org.values())[:limit]
-        logger.info("apollo: %d organisations from titles=%s", len(leads), body["person_titles"])
+        # Apollo's free tier obfuscates everything: no domain, no email, no surname, only has_email flags.
+        # Such a lead can never be contacted, so drop it here instead of letting it clog the pipeline.
+        usable = [l for l in leads_by_org.values() if l.domain or any(c.email for c in l.contacts)]
+        dropped = len(leads_by_org) - len(usable)
+        if dropped:
+            logger.info("apollo: dropped %d organisations with no domain and no email (plan does not reveal them)", dropped)
+        leads = usable[:limit]
+        logger.info("apollo: %d usable organisations from titles=%s", len(leads), body["person_titles"])
         return leads
 
     def _merge_person(self, person: dict[str, Any], leads_by_org: dict[str, RawLead], fallback_country: str) -> None:

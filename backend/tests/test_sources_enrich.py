@@ -460,3 +460,21 @@ async def test_researcher_keeps_company_without_website_when_a_contact_has_an_em
     result = await researcher.research_one({"id": "c1", "name": "Acme", "country": "US", "website": None, "domain": None, "raw": {}})
     assert result == "researched"
     assert calls["status"] == ("researched", None)
+
+
+@pytest.mark.asyncio
+@respx.mock
+async def test_apollo_drops_organisations_with_no_domain_and_no_email():
+    """On Apollo's free tier every field is obfuscated; those leads are uncontactable and must not reach the pipeline."""
+    people = [
+        {"id": "p1", "first_name": "Ann", "title": "Founder", "email": None,
+         "organization": {"id": "o1", "name": "Obfuscated Ltd"}},                      # no domain, no email -> drop
+        {"id": "p2", "first_name": "Bo", "last_name": "Li", "title": "CEO", "email": "bo@real.com",
+         "organization": {"id": "o2", "name": "Real Ltd"}},                            # email only -> keep
+        {"id": "p3", "first_name": "Cy", "title": "Owner", "email": None,
+         "organization": {"id": "o3", "name": "Domain Ltd", "primary_domain": "domain.com"}},  # domain only -> keep
+    ]
+    respx.post("https://api.apollo.io/api/v1/mixed_people/api_search").mock(return_value=httpx.Response(200, json={"people": people}))
+    source = ApolloSource(settings=make_settings(APOLLO_API_KEY="k"))
+    leads = await source.search({"person_titles": ["founder"]}, "GB", None, limit=10)
+    assert sorted(l.name for l in leads) == ["Domain Ltd", "Real Ltd"]
