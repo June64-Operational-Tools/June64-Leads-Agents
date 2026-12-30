@@ -423,3 +423,40 @@ def test_registry_lists_sources():
     assert "overpass" in registry.available_sources()  # needs no key
     with pytest.raises(KeyError):
         registry.get_source("nope")
+
+
+# ---------------------------------------------------------------- researcher reachability
+
+@pytest.mark.asyncio
+async def test_researcher_keeps_company_without_website_when_a_contact_has_an_email(monkeypatch):
+    """Apollo delivers contacts but no website field; those leads are reachable and must not be dropped."""
+    from app.agents import researcher
+    calls = {"status": None, "verified": []}
+
+    async def fetchval(sql, *a):
+        return 1 if "from contacts" in sql else None
+
+    async def fetch(sql, *a):
+        return [{"id": "k1", "email": "owner@acme.com", "email_status": "unverified"}] if "from contacts" in sql else []
+
+    async def set_status(cid, status, **f):
+        calls["status"] = (status, f.get("judge_reason"))
+
+    async def execute(sql, *a):
+        if "email_status" in sql:
+            calls["verified"].append(a)
+        return "OK"
+
+    async def verify(email):
+        return {"status": "valid"}
+
+    monkeypatch.setattr(researcher.db, "fetchval", fetchval)
+    monkeypatch.setattr(researcher.db, "fetch", fetch)
+    monkeypatch.setattr(researcher.db, "set_company_status", set_status)
+    monkeypatch.setattr(researcher.db, "execute", execute)
+    monkeypatch.setattr(researcher.db, "bump", lambda *a, **k: asyncio.sleep(0))
+    monkeypatch.setattr("app.enrich.verifier.verify", verify)
+
+    result = await researcher.research_one({"id": "c1", "name": "Acme", "country": "US", "website": None, "domain": None, "raw": {}})
+    assert result == "researched"
+    assert calls["status"] == ("researched", None)

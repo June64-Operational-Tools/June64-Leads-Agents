@@ -31,10 +31,13 @@ async def research_one(company: dict[str, Any]) -> str:
     site: dict[str, Any] = {}
     website = company.get("website")
     if not website and not company.get("domain"):
-        # No web presence -> no email channel. Cheap reject, no network calls. (Phone-only businesses are out of scope for email outreach.)
-        await db.set_company_status(company["id"], "rejected", judge_reason="No website: unreachable by email")
-        await db.bump("rejected")
-        return "rejected"
+        # No web presence AND no email already attached -> no way to reach them. Cheap reject, no network calls.
+        # Sources like Apollo deliver contacts without a website field, so check for those first.
+        if not await db.fetchval(
+                "select 1 from contacts where company_id=$1 and email is not null and not unsubscribed limit 1", company["id"]):
+            await db.set_company_status(company["id"], "rejected", judge_reason="No website and no email: unreachable")
+            await db.bump("rejected")
+            return "rejected"
     if website:
         try:
             site = _as_dict(await fetch_site_profile(website))
@@ -99,7 +102,11 @@ async def research_one(company: dict[str, Any]) -> str:
 async def run(batch: int = BATCH) -> dict[str, Any]:
     if await db.get_setting("paused", False):
         return {"paused": True}
-    rows = await db.fetch("select * from companies where status='new' order by (website is not null or domain is not null) desc, signal_strength desc, created_at asc limit $1", batch)
+    rows = await db.fetch(
+        """select * from companies where status='new'
+           order by (website is not null or domain is not null
+                     or exists(select 1 from contacts k where k.company_id=companies.id and k.email is not null)) desc,
+                    signal_strength desc, created_at asc limit $1""", batch)
     sem = asyncio.Semaphore(CONCURRENCY)
     out = {"processed": 0, "researched": 0, "rejected": 0, "errors": 0}
 
