@@ -30,8 +30,8 @@ services:
         value: anthropic
       - key: DAILY_SEND_LIMIT
         value: "30"
-      - key: STORAGE_DIR              # proposals/contracts live on the mounted disk
-        value: /var/data/storage
+      - key: STORAGE_DIR              # free plan has no disk: files live on the instance and reset on deploy
+        value: /tmp/june64-storage
       - key: PUBLIC_BASE_URL          # set to this service's own URL after the first deploy
         sync: false
       - key: DATABASE_URL
@@ -80,7 +80,3 @@ services:
         sync: false
       - key: COMPANIES_HOUSE_API_KEY
         sync: false
-    disk:
-      name: june64-storage
-      mountPath: /var/data
-      sizeGB: 1

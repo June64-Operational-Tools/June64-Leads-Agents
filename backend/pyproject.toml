@@ -15,6 +15,7 @@ dependencies = [
   "beautifulsoup4>=4.12",
   "lxml>=5.2",
   "dnspython>=2.6",
+  "tldextract>=5.1",
   "reportlab>=4.2",
   "stripe>=10.0",
 ]

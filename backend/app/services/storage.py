@@ -5,6 +5,8 @@ import asyncio
 import logging
 import os
 import secrets
+import tempfile
+from functools import lru_cache
 from pathlib import Path
 
 from ..config import BACKEND_DIR, get_settings
@@ -15,9 +17,25 @@ log = logging.getLogger("services.storage")
 _SUBDIR_OK = set("abcdefghijklmnopqrstuvwxyz0123456789_-/")
 
 
+@lru_cache(maxsize=1)
 def storage_dir() -> Path:
-    """Root directory for stored files (`STORAGE_DIR` env, default `<backend>/storage`)."""
-    return Path(os.environ.get("STORAGE_DIR") or (BACKEND_DIR / "storage")).resolve()
+    """Root directory for stored files (`STORAGE_DIR` env, default `<backend>/storage`).
+
+    Falls back to a temp directory when the configured path cannot be created or written to, so a host
+    without a persistent disk (e.g. Render's free plan) still serves proposals for the life of the instance.
+    """
+    for candidate in (Path(os.environ.get("STORAGE_DIR") or (BACKEND_DIR / "storage")),
+                      Path(tempfile.gettempdir()) / "june64-storage"):
+        path = candidate.resolve()
+        try:
+            path.mkdir(parents=True, exist_ok=True)
+            probe = path / ".write-test"
+            probe.write_text("")
+            probe.unlink()
+            return path
+        except OSError as exc:
+            log.warning("storage dir %s unusable (%s); falling back", path, exc)
+    raise RuntimeError("no writable storage directory")
 
 
 def safe_filename(filename: str, *, add_suffix: bool = True) -> str:
