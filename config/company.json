@@ -1,0 +1,109 @@
+{
+  "_comment": "Official June64 identity used in every email footer, proposal, contract and payment page. All facts verified from june64.com and Companies House on 2026-12-28. Keep legal, keep real.",
+  "legal_name": "JUNE64 LTD",
+  "brand": "June 64",
+  "companies_house_number": "16436481",
+  "incorporated": "2025-05-08",
+  "registered_address": "124-128 City Road, London, England, EC1V 2NX, United Kingdom",
+  "website": "https://www.june64.com",
+  "email_public": "hello@june64.uk",
+  "tagline": "The Smartest Hire You'll Ever Make — Isn't Human.",
+  "positioning": "UK-based AI automation company. Practical AI systems that remove repetitive work, run 24/7 and scale a business without extra headcount.",
+  "sender": {
+    "name": "Team June64",
+    "title": "June 64 · AI Solutions",
+    "from_email": "hello@june64.uk",
+    "note": "All outreach, signatures, proposals and alerts use 'Team June64' only. Never a personal name. Sent from hello@june64.uk. june64.com is the website only, never an email sender."
+  },
+  "services_live_on_site": [
+    "Robotic Process Automation",
+    "Voice & Chat AI Assistants",
+    "Data Services",
+    "Machine Learning Integrations",
+    "Staff Augmentation",
+    "Custom AI Automation"
+  ],
+  "industries_already_served": [
+    "letting & estate agencies",
+    "dental & medical clinics",
+    "wellness/therapy services",
+    "procurement/inventory",
+    "shipping/logistics",
+    "education",
+    "startups"
+  ],
+  "case_studies": [
+    {
+      "title": "Automated RFQ Workflow",
+      "industry": "Procurement",
+      "result": "Procurement time cut from 2.5 hours to 4 minutes",
+      "tech": "RPA"
+    },
+    {
+      "title": "Appraisal Data Automation",
+      "industry": "Shipping / data processing",
+      "result": "Manual work cut by 87% with 95% accuracy",
+      "tech": "UiPath RPA"
+    },
+    {
+      "title": "Automated Appointment Scheduling",
+      "industry": "Wellness / therapy",
+      "result": "Booking handled end-to-end without staff",
+      "tech": "Process automation"
+    }
+  ],
+  "case_studies_url": "https://june64.com/case-studies",
+  "_gap": "No named clients or testimonials on site yet. Agents must only quote the results above, never invent client names. Ask founder for 1–2 permissioned client names or anonymised quotes ('Director, London letting agency').",
+  "priority_niches": {
+    "niche_1": {
+      "name": "AI products for service businesses",
+      "offer": "AI Voice Agent + AI Agents + Automation",
+      "targets": [
+        "letting & estate agencies",
+        "dental & medical clinics",
+        "therapy/wellness",
+        "law firms",
+        "accountants",
+        "home services",
+        "restaurants/hospitality"
+      ],
+      "why": "Matches existing June64 case studies and site messaging; fastest to demo and close."
+    },
+    "niche_2": {
+      "name": "AI products for startups, SaaS & agencies",
+      "offer": "Custom AI Agents / Agent teams / AI Lead-Gen System / MVP",
+      "targets": [
+        "seed–Series A startups",
+        "B2B SaaS",
+        "marketing & web agencies wanting white-label AI"
+      ],
+      "why": "Higher ticket, recurring, strong fit with 'agent management systems'."
+    },
+    "secondary": "AI Video & UGC Ads for e-commerce/brands, AI Content Engine, AI-powered websites — offered as upsell or when a lead explicitly needs them."
+  },
+  "alerts": {
+    "channels": [
+      "dashboard",
+      "email"
+    ],
+    "email_to": "hello@june64.uk",
+    "note": "All approvals and decisions are made in the web dashboard. Important events (call booked, reply needs a human, advance paid, sending paused, daily summary) are also emailed to hello@june64.uk. Telegram is not used.",
+    "events": [
+      "call_booked",
+      "hot_reply_needs_human",
+      "proposal_sent",
+      "advance_paid",
+      "contract_signed",
+      "daily_summary_09:00_UK",
+      "weekly_report_monday"
+    ]
+  },
+  "linkedin": {
+    "status": "phase_2",
+    "note": "Not in month 1. When enabled: agent drafts, human sends."
+  },
+  "compliance_footer": {
+    "en": "June64 Ltd · Company No. 16436481 · 124-128 City Road, London EC1V 2NX, UK · You are receiving this because your business contact details are publicly listed. Reply 'unsubscribe' and we will never email you again.",
+    "note": "Translate footer into native language per config/language_policy.json. Physical address + opt-out are legally required (UK PECR, CAN-SPAM, CASL, AU Spam Act)."
+  }
+}

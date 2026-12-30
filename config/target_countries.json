@@ -1,0 +1,53 @@
+{
+  "_comment": "Target markets for June64 lead generation. Tier 1 gets ~60% of volume, Tier 2 ~25%, Tier 3 ~10%, Tier 4 ~5%. Excluded countries are hard-blocked in Lead Finder and Qualifier.",
+  "tiers": {
+    "tier1_english_primary": {
+      "share": 0.60,
+      "language": "en",
+      "countries": ["US", "GB", "CA", "AU", "NZ", "IE"],
+      "notes": "English outreach, fastest decisions, highest budgets. Start here in month 1."
+    },
+    "tier2_europe_english_friendly": {
+      "share": 0.25,
+      "language": "en",
+      "countries": ["DE", "NL", "SE", "DK", "NO", "FI", "CH", "AT", "BE", "LU"],
+      "notes": "English works for B2B. GDPR strict: business emails only, legitimate interest, easy opt-out."
+    },
+    "tier3_europe_localised": {
+      "share": 0.10,
+      "language": "local",
+      "countries": ["FR", "ES", "IT", "PT"],
+      "notes": "Personalization Agent writes emails in local language; calls in English. Add in month 2-3."
+    },
+    "tier4_other_developed": {
+      "share": 0.05,
+      "language": "en",
+      "countries": ["AE", "SG", "IL", "JP", "KR", "HK", "QA", "SA"],
+      "notes": "High budgets, English OK for business. JP/KR lower reply rates in English; test small."
+    }
+  },
+  "excluded_countries": {
+    "countries": ["IN", "PK", "BD", "LK", "NP", "BT", "MV", "AF", "MM"],
+    "reason": "Business decision: build developed-market customer base. Hard block at Lead Finder + Qualifier; also block leads whose company HQ or decision-maker location is in this list even if site is .com."
+  },
+  "currencies": {
+    "US": "USD", "CA": "CAD", "GB": "GBP", "IE": "EUR", "AU": "AUD", "NZ": "NZD",
+    "EU_default": "EUR", "CH": "CHF", "AE": "USD", "SG": "USD", "default": "USD"
+  },
+  "pricing_display": "Quote in client's currency; convert from GBP base price at live rate, round up to clean number.",
+  "call_booking_windows_uk_time": {
+    "US_CA": "14:00-21:00",
+    "GB_IE_EU": "09:00-17:30",
+    "AU_NZ": "06:00-09:30",
+    "AE_SG_HK": "07:00-13:00",
+    "notes": "Reply Handler offers Cal.com slots inside these windows only."
+  },
+  "compliance": {
+    "GB": "UK GDPR + PECR: B2B corporate emails allowed under legitimate interest; include unsubscribe + company address.",
+    "EU": "GDPR + ePrivacy: same as UK but stricter in DE/AT/NL; no personal gmail addresses, only role/corporate.",
+    "US": "CAN-SPAM: honest subject, physical address, opt-out within 10 days.",
+    "CA": "CASL: strictest. Implied consent only if business email is published and relevant; keep volume low and log the source URL.",
+    "AU": "Spam Act: inferred consent via published business contact; include unsubscribe.",
+    "calls": "No AI cold calls anywhere (TPS/TCPA/DNC). Phone used only after lead replies."
+  }
+}

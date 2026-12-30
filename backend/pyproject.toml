@@ -1,0 +1,32 @@
+[project]
+name = "june64-leadgen"
+version = "0.1.0"
+description = "June64 AI lead-generation agent team (backend)"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "apscheduler>=3.10,<4",
+  "asyncpg>=0.29",
+  "pydantic>=2.7",
+  "pydantic-settings>=2.3",
+  "httpx>=0.27",
+  "tenacity>=8.3",
+  "beautifulsoup4>=4.12",
+  "lxml>=5.2",
+  "dnspython>=2.6",
+  "reportlab>=4.2",
+  "stripe>=10.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "respx>=0.21", "ruff>=0.5"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 160
+target-version = "py312"

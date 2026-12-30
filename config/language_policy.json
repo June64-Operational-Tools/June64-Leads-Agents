@@ -1,0 +1,70 @@
+{
+  "_comment": "Language policy for Personalization Agent + Reply Handler. Agent decides per lead using the rules below. Default is native language of the lead's country; bilingual when unsure; English-only for Tier 1.",
+
+  "country_language": {
+    "US": {"native": "en", "mode": "en_only"},
+    "GB": {"native": "en", "mode": "en_only"},
+    "IE": {"native": "en", "mode": "en_only"},
+    "CA": {"native": "en", "mode": "en_only", "regions": {"QC": {"native": "fr", "mode": "bilingual_fr_en"}}},
+    "AU": {"native": "en", "mode": "en_only"},
+    "NZ": {"native": "en", "mode": "en_only"},
+
+    "DE": {"native": "de", "mode": "native_first", "formality": "Sie"},
+    "AT": {"native": "de", "mode": "native_first", "formality": "Sie"},
+    "CH": {"native": "de", "mode": "native_first", "formality": "Sie", "regions": {"Romandie": {"native": "fr"}, "Ticino": {"native": "it"}}},
+    "NL": {"native": "nl", "mode": "bilingual", "note": "Dutch B2B is very comfortable in English; native subject line + short Dutch opener, English body OK."},
+    "BE": {"native": "nl", "mode": "bilingual", "regions": {"Wallonia": {"native": "fr"}, "Brussels": {"native": "fr"}}},
+    "LU": {"native": "fr", "mode": "bilingual"},
+    "SE": {"native": "sv", "mode": "bilingual"},
+    "DK": {"native": "da", "mode": "bilingual"},
+    "NO": {"native": "no", "mode": "bilingual"},
+    "FI": {"native": "fi", "mode": "bilingual"},
+
+    "FR": {"native": "fr", "mode": "native_first", "formality": "vous"},
+    "ES": {"native": "es", "mode": "native_first", "formality": "usted_for_first_email"},
+    "IT": {"native": "it", "mode": "native_first", "formality": "Lei"},
+    "PT": {"native": "pt-PT", "mode": "native_first"},
+
+    "JP": {"native": "ja", "mode": "native_first", "formality": "keigo", "note": "Japanese business email etiquette strict; use polite forms, company name before person."},
+    "KR": {"native": "ko", "mode": "native_first", "formality": "formal"},
+    "AE": {"native": "ar", "mode": "en_first", "note": "Business in UAE runs in English; Arabic only if website/LinkedIn is Arabic-only."},
+    "SA": {"native": "ar", "mode": "bilingual"},
+    "QA": {"native": "ar", "mode": "en_first"},
+    "IL": {"native": "he", "mode": "en_first", "note": "Tech sector works in English; Hebrew for local SMBs."},
+    "SG": {"native": "en", "mode": "en_only"},
+    "HK": {"native": "zh-HK", "mode": "en_first"}
+  },
+
+  "modes": {
+    "en_only": "English only.",
+    "en_first": "English body. Add a one-line native greeting/sign-off only if lead's website is native-language-only.",
+    "native_first": "Full email in native language. One short English line at the end: 'Happy to continue in English if you prefer.'",
+    "bilingual": "Native subject line + native opening 2-3 lines, then English body, or full native then English summary below a divider. Agent picks based on signals.",
+    "bilingual_fr_en": "French first, English second, both full."
+  },
+
+  "decision_rules_for_agent": [
+    "1. Start from the country's default mode above.",
+    "2. Look at the lead's website language. Native-only website → upgrade to native_first. English website or English+native toggle → bilingual or en_first.",
+    "3. Look at the lead's LinkedIn posts. If they post in English regularly → English is safe (bilingual max). If they post only in native → native_first.",
+    "4. Company size: large/international company or startup with English job posts → English OK. Local SMB (clinic, dentist, restaurant, agency with local-only clients) → native_first always.",
+    "5. If unsure → bilingual. Never send English-only to a Tier 3 or JP/KR lead.",
+    "6. Reply Handler ALWAYS replies in the language the lead replied in. If lead switches to English, continue in English.",
+    "7. Calls: offer in English; if lead is clearly more comfortable in native language, flag to human: 'Lead prefers German, consider interpreter or written follow-up in German.'",
+    "8. Proposals/contracts: English legal text + native-language cover letter and summary page. Payment link page in native language where Stripe supports it."
+  ],
+
+  "quality_rules": [
+    "Native copy is written by Claude in natural, local business tone, not translated word-by-word. No machine-translation feel.",
+    "Use correct formality (Sie/vous/Lei/usted/keigo) for first email. Match lead's tone after they reply.",
+    "Local date/time formats, local currency, local phone format in signature.",
+    "Store a 'language_used' and 'mode_used' field per message so Manager Agent can A/B test native vs bilingual vs English per country.",
+    "Free hook asset (audit / sample video) is produced in the same language as the email."
+  ],
+
+  "signature_localisation": {
+    "sender_name": "real June64 team member name",
+    "company_line": "June64 · AI Solutions · London, UK",
+    "add_local_timezone_hint": true
+  }
+}

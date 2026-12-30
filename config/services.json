@@ -1,0 +1,121 @@
+{
+  "_comment": "Machine-readable service catalogue + pricing (GBP base). Agents may only quote these. Source: SERVICES.md + PRICING.md.",
+  "base_currency": "GBP",
+  "terms": {
+    "project": "50% advance to start, 50% on delivery",
+    "retainer": "Billed monthly in advance",
+    "allowed_discounts": [
+      {"key": "upfront_100", "pct": 10, "condition": "100% paid upfront"},
+      {"key": "commit_12m", "pct": 5, "condition": "12-month retainer commitment"},
+      {"key": "audit_credit", "pct": 100, "condition": "Audit fee credited against any project signed within 30 days", "applies_to": "audit_fee"}
+    ],
+    "escalate_discount_above_pct": 10,
+    "proposal_approval_threshold_gbp": 10000
+  },
+  "services": {
+    "voice_agent": {
+      "tier": 1,
+      "name": "AI Voice Agent",
+      "pitch": "An AI receptionist that answers every call 24/7, books appointments, qualifies enquiries and sends reminders, in your language.",
+      "buyers": ["dental", "medical", "clinic", "therapy", "letting agency", "estate agency", "law firm", "accountant", "restaurant", "salon", "home services", "hospitality"],
+      "packages": [
+        {"key": "starter", "name": "Starter", "setup_gbp": 1500, "monthly_gbp": 250, "includes": "1 call flow, calendar booking, 500 min/month"},
+        {"key": "pro", "name": "Pro", "setup_gbp": 2500, "monthly_gbp": 450, "includes": "3 call flows, CRM + calendar integration, reminders, 1,500 min/month"},
+        {"key": "multisite", "name": "Multi-site", "setup_gbp": 3500, "monthly_gbp": 750, "includes": "Unlimited flows, multiple locations, analytics, 4,000 min/month"}
+      ],
+      "overage": "GBP 0.08 per extra minute",
+      "value_hook": "A receptionist costs GBP 28,000+ a year. This starts at GBP 250 a month and never misses a call."
+    },
+    "ai_agents": {
+      "tier": 1,
+      "name": "Custom AI Agents & Agent Teams",
+      "pitch": "AI agents that do a whole job end-to-end: sales research, support triage, operations, reporting. With a control panel so your team stays in charge.",
+      "buyers": ["startup", "saas", "agency", "scale-up", "professional services"],
+      "packages": [
+        {"key": "single", "name": "Single agent", "setup_gbp_min": 2500, "setup_gbp_max": 8000, "monthly_gbp_min": 300, "monthly_gbp_max": 600, "includes": "One agent, 2-3 integrations, dashboard, 4-6 weeks"},
+        {"key": "team", "name": "Agent team + control panel", "setup_gbp_min": 8000, "setup_gbp_max": 25000, "monthly_gbp_min": 600, "monthly_gbp_max": 1200, "includes": "Multi-agent system, orchestration, monitoring, 6-12 weeks"}
+      ]
+    },
+    "automation": {
+      "tier": 1,
+      "name": "AI Business Automation",
+      "pitch": "We connect your CRM, inbox, WhatsApp, invoicing and spreadsheets, with AI in the loop, and remove 20+ hours a week of manual work.",
+      "buyers": ["any smb 5-200 staff", "agency", "ecommerce", "logistics", "professional services"],
+      "packages": [
+        {"key": "single", "name": "Single workflow", "setup_gbp_min": 1200, "setup_gbp_max": 4000, "monthly_gbp_min": 300, "monthly_gbp_max": 500},
+        {"key": "bundle", "name": "Bundle (3-5 workflows)", "setup_gbp_min": 4000, "setup_gbp_max": 15000, "monthly_gbp_min": 500, "monthly_gbp_max": 1000}
+      ]
+    },
+    "ai_video": {
+      "tier": 1,
+      "name": "AI Video & UGC Ads",
+      "pitch": "Scroll-stopping product and UGC-style ads generated with AI. 10 creatives in 7 days, no shoot, no actors.",
+      "buyers": ["ecommerce", "dtc brand", "coach", "course creator", "saas marketing"],
+      "packages": [
+        {"key": "single", "name": "Per video", "price_gbp_min": 250, "price_gbp_max": 500},
+        {"key": "pack10", "name": "Pack of 10", "price_gbp": 2500},
+        {"key": "pack20", "name": "20 videos / month", "monthly_gbp": 4000}
+      ]
+    },
+    "chatbot": {
+      "tier": 1,
+      "name": "AI Chatbot & Knowledge Assistant",
+      "pitch": "A website or WhatsApp assistant trained on your own documents that answers customers and staff instantly, in any language.",
+      "buyers": ["service business", "ecommerce", "education", "saas", "clinic"],
+      "packages": [
+        {"key": "bot", "name": "Website / WhatsApp bot", "setup_gbp_min": 1500, "setup_gbp_max": 4000, "monthly_gbp_min": 150, "monthly_gbp_max": 300},
+        {"key": "rag", "name": "Knowledge assistant on your data", "setup_gbp_min": 5000, "setup_gbp_max": 18000, "monthly_gbp_min": 300, "monthly_gbp_max": 600}
+      ]
+    },
+    "leadgen": {
+      "tier": 2,
+      "name": "AI Lead-Gen System",
+      "pitch": "A done-for-you AI outbound team that finds, qualifies and books international prospects into your calendar.",
+      "buyers": ["agency", "consultant", "b2b saas", "b2b services"],
+      "packages": [
+        {"key": "system", "name": "Setup + monthly", "setup_gbp_min": 2500, "setup_gbp_max": 5000, "monthly_gbp_min": 1200, "monthly_gbp_max": 3000}
+      ]
+    },
+    "content": {
+      "tier": 2,
+      "name": "AI Content Engine",
+      "pitch": "LinkedIn ghostwriting, blogs and SEO content at scale, with human quality control.",
+      "buyers": ["founder", "b2b brand", "consultant"],
+      "packages": [{"key": "retainer", "name": "Monthly", "monthly_gbp_min": 900, "monthly_gbp_max": 2800}]
+    },
+    "mvp": {
+      "tier": 2,
+      "name": "AI Product / MVP Build",
+      "pitch": "From idea to a working AI product in 4-10 weeks with a UK-led team.",
+      "buyers": ["founder", "startup", "funded startup"],
+      "packages": [{"key": "mvp", "name": "MVP", "setup_gbp_min": 8000, "setup_gbp_max": 35000, "monthly_gbp_min": 500, "monthly_gbp_max": 2000}]
+    },
+    "audit": {
+      "tier": 2,
+      "name": "AI Opportunity Audit",
+      "pitch": "A short, paid audit that maps exactly where AI saves you time and money, with a prioritised roadmap. Fully credited against any project.",
+      "buyers": ["any smb"],
+      "packages": [
+        {"key": "small", "name": "5-day audit (up to 10 staff)", "price_gbp": 750},
+        {"key": "medium", "name": "2-week audit (10-100 staff)", "price_gbp": 1500}
+      ],
+      "upfront_pct": 100
+    },
+    "website": {
+      "tier": 3,
+      "name": "AI-Powered Website",
+      "pitch": "A fast, modern website with a built-in AI assistant and automated lead handling.",
+      "addon_only": true,
+      "packages": [{"key": "site", "name": "Website", "setup_gbp_min": 2000, "setup_gbp_max": 6000, "monthly_gbp_min": 50, "monthly_gbp_max": 150}]
+    },
+    "branding": {"tier": 3, "name": "Creative Content & Branding", "addon_only": true, "packages": [{"key": "brand", "name": "Branding", "price_gbp_min": 400, "price_gbp_max": 2000}]},
+    "social": {"tier": 3, "name": "Social Media Management", "addon_only": true, "packages": [{"key": "retainer", "name": "Monthly", "monthly_gbp_min": 600, "monthly_gbp_max": 1500}]}
+  },
+  "hero_offers_by_segment": {
+    "local_service": {"primary": "voice_agent", "secondary": ["automation", "chatbot"], "segments": ["dental", "medical", "clinic", "therapy", "letting", "estate", "law", "accounting", "restaurant", "salon", "home services", "hospitality", "veterinary", "physiotherapy"]},
+    "ecommerce": {"primary": "ai_video", "secondary": ["chatbot", "automation"], "segments": ["ecommerce", "dtc", "shopify", "retail brand"]},
+    "startup": {"primary": "ai_agents", "secondary": ["leadgen", "mvp", "automation"], "segments": ["startup", "saas", "software", "fintech", "healthtech", "proptech"]},
+    "agency": {"primary": "leadgen", "secondary": ["ai_agents", "ai_video", "automation"], "segments": ["marketing agency", "web agency", "design agency", "recruitment", "consultancy"]},
+    "coach": {"primary": "ai_video", "secondary": ["content", "chatbot"], "segments": ["coach", "course", "creator", "consultant"]}
+  }
+}
